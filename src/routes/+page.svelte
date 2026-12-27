@@ -3,18 +3,19 @@
     CompassIcon,
     FileIcon,
     FilePlusIcon,
-    FolderIcon,
     FolderOpenIcon,
     WindIcon,
   } from "phosphor-svelte";
+
   import WelcomeAction from "$lib/components/welcome-action.svelte";
   import RecentItem from "$lib/components/recent-item.svelte";
+  import type { RecentItemData } from "$lib/utils/types";
 
-  type RecentItemData = {
-    name: string;
-    path: string;
-    type: "file" | "folder";
-  };
+  import {
+    createNewFile,
+    openExistingFile,
+    openExistingFolder,
+  } from "$lib/state/app-state.svelte";
 
   let recentItems: RecentItemData[] = [
     // {
@@ -33,8 +34,8 @@
     //   type: "folder",
     // },
     // {
-    //   name: "ScoutPad",
-    //   path: "~/Documents/ScoutPad",
+    //   name: "TSWP",
+    //   path: "~/Documents/TSWP",
     //   type: "folder",
     // },
     // {
@@ -49,17 +50,41 @@
   class="select-none bg-background w-full h-screen flex items-center justify-center p-3"
 >
   <div class="flex flex-col w-[70%] h-[80%] py-5">
-    <header class="flex items-center w-auto gap-2.5 mb-15">
-      <CompassIcon size={48} weight="regular" class="text-accent mb-0.5" />
-      <h1 class="text-foreground text-5xl font-serif">ScoutPad</h1>
+    <header class="flex flex-col gap-3 mb-15">
+      <div class="flex items-center w-auto gap-2.5">
+        <CompassIcon size={48} weight="regular" class="text-accent mb-0.5" />
+        <h1 class="text-foreground text-5xl font-serif">TSWP</h1>
+      </div>
+
+      <p class="font-serif italic">
+        The Scouts' Workplace, designed and written by <span
+          class="font-bold underline"
+        >
+          The Founding Scout
+        </span>.
+      </p>
     </header>
 
     <div class="flex p-2.5">
       <section class="w-[50%] flex flex-col gap-1">
         <p class="text-foreground text-xl mb-2 font-bold">Get Started</p>
-        <WelcomeAction label="New File" icon={FilePlusIcon} />
-        <WelcomeAction label="Open File" icon={FileIcon} />
-        <WelcomeAction label="Open Folder" icon={FolderOpenIcon} />
+        <WelcomeAction
+          label="New File"
+          icon={FilePlusIcon}
+          onclick={createNewFile}
+        />
+
+        <WelcomeAction
+          label="Open File"
+          icon={FileIcon}
+          onclick={openExistingFile}
+        />
+
+        <WelcomeAction
+          label="Open Folder"
+          icon={FolderOpenIcon}
+          onclick={openExistingFolder}
+        />
       </section>
 
       <section class="w-[50%] flex flex-col">

@@ -1,4 +1,3 @@
-
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn-svelte/tailwind.css";
@@ -7,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ========================================
-   ScoutPad — Typography
+   TSWP — Typography
 ======================================== */
 
 @font-face {
@@ -20,7 +19,7 @@
 }
 
 /* ========================================
-   ScoutPad — Light Theme
+   TSWP — Light Theme
 ======================================== */
 
 :root {
@@ -84,7 +83,7 @@
 }
 
 /* ========================================
-   ScoutPad — Dark Theme
+   TSWP — Dark Theme
 ======================================== */
 
 .dark {
