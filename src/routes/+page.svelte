@@ -17,6 +17,12 @@
     openExistingFolder,
   } from "$lib/state/app-state.svelte";
 
+  import { logger } from "$lib/utils/logger";
+
+  logger.debug("Opening file");
+  logger.warn("Could not restore recent file");
+  logger.error("Failed to save file");
+
   let recentItems: RecentItemData[] = [
     // {
     //   name: "Messaging-API",
@@ -57,11 +63,13 @@
       </div>
 
       <p class="font-serif italic">
-        The Scouts' Workplace, designed and written by <span
+        The Scouts' Workplace, designed and written by <a
+          href="https://github.com/the-founding-scout"
+          target="_blank"
           class="font-bold underline"
         >
           The Founding Scout
-        </span>.
+        </a>.
       </p>
     </header>
 

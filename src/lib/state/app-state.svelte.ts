@@ -3,42 +3,51 @@ import { openFileDialog, openFolderDialog } from "$lib/utils/file-dialogs";
 import type { EditorTab, Workspace } from "$lib/utils/types";
 import { save } from "@tauri-apps/plugin-dialog";
 import { exists, readTextFile, writeTextFile } from "@tauri-apps/plugin-fs";
+import { logger } from "$lib/utils/logger";
 
 export const appState = $state({
   openTabs: [] as EditorTab[],
   activeTab: null as string | null,
-  activeWorkspace: null as Workspace | null
+  activeWorkspace: null as Workspace | null,
 });
 
 export async function createNewFile() {
-  const selected = await save({
-    title: "Create New File",
-    defaultPath: "untitled.txt",
-  });
+  try {
+    const selected = await save({
+      title: "Create New File",
+      defaultPath: "untitled.txt",
+    });
 
-  if (!selected) return;
+    if (!selected) return;
 
-  // If already open, activate the existing tab.
-  const existingTab = appState.openTabs.find(
-    (tab) => tab.path === selected,
-  );
+    // If already open, activate the existing tab.
+    const existingTab = appState.openTabs.find(
+      (tab) => tab.path === selected,
+    );
 
-  if (existingTab) {
-    appState.activeTab = existingTab.id;
+    if (existingTab) {
+      appState.activeTab = existingTab.id;
+      await logger.debug("Activated an already open file");
+      goto("/home");
+      return;
+    }
+
+    // Check whether the file already exists on disk.
+    if (await exists(selected)) {
+      const content = await readTextFile(selected);
+      registerFile(selected, content);
+      await logger.info("Opened an existing file");
+    } else {
+      await writeTextFile(selected, "");
+      registerFile(selected, "");
+      await logger.info("Created a new file");
+    }
+
     goto("/home");
-    return;
+  } catch (cause) {
+    await logger.error("Failed to create or open file", cause);
+    throw cause;
   }
-
-  // Check whether the file already exists on disk.
-  if (await exists(selected)) {
-    const content = await readTextFile(selected);
-    registerFile(selected, content);
-  } else {
-    await writeTextFile(selected, "");
-    registerFile(selected, "");
-  }
-
-  goto("/home");
 }
 
 function registerFile(path: string, content: string) {
@@ -68,19 +77,33 @@ function registerWorkspace(path: string) {
 }
 
 export async function openExistingFile() {
-  const selected = await openFileDialog();
-  if (!selected) return;
+  try {
+    const selected = await openFileDialog();
+    if (!selected) return;
 
-  const content = await readTextFile(selected);
+    const content = await readTextFile(selected);
 
-  registerFile(selected, content);
-  goto("/home");
+    registerFile(selected, content);
+    await logger.info("Opened an existing file");
+
+    goto("/home");
+  } catch (cause) {
+    await logger.error("Failed to open file", cause);
+    throw cause;
+  }
 }
 
 export async function openExistingFolder() {
-  const selected = await openFolderDialog();
-  if (!selected) return;
+  try {
+    const selected = await openFolderDialog();
+    if (!selected) return;
 
-  registerWorkspace(selected);
-  goto("/home");
+    registerWorkspace(selected);
+    await logger.info("Opened a workspace");
+
+    goto("/home");
+  } catch (cause) {
+    await logger.error("Failed to open workspace", cause);
+    throw cause;
+  }
 }

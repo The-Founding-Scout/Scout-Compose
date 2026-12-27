@@ -1,10 +1,12 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import '../app.css';
+  import { logger } from '$lib/utils/logger';
 
   let { children } = $props();
 
   onMount(() => {
+    logger.info("Frontend initialized");
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     function updateTheme() {
