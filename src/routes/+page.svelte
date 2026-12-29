@@ -59,11 +59,11 @@
     <header class="flex flex-col gap-3 mb-15">
       <div class="flex items-center w-auto gap-2.5">
         <CompassIcon size={48} weight="regular" class="text-accent mb-0.5" />
-        <h1 class="text-foreground text-5xl font-serif">TSWP</h1>
+        <h1 class="text-foreground text-5xl font-serif">Scout Compose</h1>
       </div>
 
       <p class="font-serif italic">
-        The Scouts' Workplace, designed and written by <a
+        A text editor crafted by <a
           href="https://github.com/the-founding-scout"
           target="_blank"
           class="font-bold underline"

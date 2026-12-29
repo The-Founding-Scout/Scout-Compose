@@ -1,7 +1,7 @@
 {
-  "name": "tswp",
+  "name": "scout-compose",
   "version": "0.1.0",
-  "description": "The Scouts' Workplace, designed and written by The Founding Scout",
+  "description": "A text editor crafted by The Founding Scout",
   "type": "module",
   "scripts": {
     "dev": "vite dev",
