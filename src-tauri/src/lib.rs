@@ -22,7 +22,7 @@ pub fn run() {
         .rotation_strategy(RotationStrategy::KeepSome(5))
         .timezone_strategy(tauri_plugin_log::TimezoneStrategy::UseLocal)
         .target(Target::new(TargetKind::LogDir {
-            file_name: Some("tswp".to_string()),
+            file_name: Some("scout-compose".to_string()),
         }));
 
     #[cfg(debug_assertions)]

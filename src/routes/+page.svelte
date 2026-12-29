@@ -17,12 +17,6 @@
     openExistingFolder,
   } from "$lib/state/app-state.svelte";
 
-  import { logger } from "$lib/utils/logger";
-
-  logger.debug("Opening file");
-  logger.warn("Could not restore recent file");
-  logger.error("Failed to save file");
-
   let recentItems: RecentItemData[] = [
     // {
     //   name: "Messaging-API",
@@ -40,8 +34,8 @@
     //   type: "folder",
     // },
     // {
-    //   name: "TSWP",
-    //   path: "~/Documents/TSWP",
+    //   name: "Scout Compose",
+    //   path: "~/Documents/Scout-Compose",
     //   type: "folder",
     // },
     // {
