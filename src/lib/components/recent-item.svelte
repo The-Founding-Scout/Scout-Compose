@@ -14,7 +14,7 @@
   const Icon = $derived(type === "folder" ? FolderIcon : FileIcon);
 </script>
 
-<div class="flex items-center gap-3 w-full py-3">
+<div class="flex items-center gap-2 w-full p-3 rounded-2xl">
   <button
     type="button"
     class="flex min-w-0 flex-1 items-center gap-4 text-left cursor-pointer"

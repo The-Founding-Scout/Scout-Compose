@@ -18,7 +18,8 @@
         "titleBarStyle": "Visible",
         "decorations": true,
         "resizable": true,
-        "fullscreen": false
+        "fullscreen": false,
+        "center": true
       }
     ],
     "security": {

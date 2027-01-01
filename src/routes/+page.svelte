@@ -19,7 +19,7 @@
 
   let recentItems: RecentItemData[] = [
     // {
-    //   name: "Messaging-API",
+    //   name: "Messaging API",
     //   path: "~/Documents/Messaging-API",
     //   type: "folder",
     // },
